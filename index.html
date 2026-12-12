@@ -170,8 +170,8 @@
         <div class="mm3-or">or, from anywhere</div>
         <a href="https://wise.com/pay/me/stevenm169" class="mm3-cta alt" target="_blank" rel="noopener">Pay with Wise (international) →</a>
         <div class="mm3-code" style="opacity:.7">Send <span class="baht">฿</span>5,000 (or the equivalent in your currency). No Wise account needed — pay by card or local transfer.</div>
-        <a href="#" class="mm3-cta" id="mm3-wa" style="margin-top:22px" target="_blank" rel="noopener">Send my slip to Taniya on WhatsApp →</a>
-        <div class="mm3-slip">However you pay, tap above to send your payment slip + details to <strong>Taniya</strong> and confirm your seat. Seats are held first-come — only 35.</div>
+        <a href="#" class="mm3-cta" id="mm3-wa" style="margin-top:22px" target="_blank" rel="noopener">Send my slip to Sam on WhatsApp →</a>
+        <div class="mm3-slip">However you pay, tap above to send your payment slip + details to <strong>Sam</strong> and confirm your seat. Seats are held first-come — only 35.</div>
       </div>
     </section>
     </div>
@@ -191,7 +191,7 @@
 
   <script>
     (function(){
-      var TANIYA_WA = "66835185222"; // Taniya WhatsApp (+66 83 518 5222)
+      var SAM_WA = "15616327191"; // Sam WhatsApp (+1 561 632 7191)
       var AMT = 5000;
       var TYPE = "New guest (THB 5,000)";
       var API = "https://mastermind-signups.vercel.app/api/register";
@@ -242,11 +242,11 @@
         .then(function(ok){
           busy=false; if(btn){btn.textContent=label;}
           document.getElementById('mm3-payname').textContent=(v.name.split(' ')[0]||'friend');
-          wa.href="https://wa.me/"+TANIYA_WA+"?text="+encodeURIComponent(ok?msg:("⚠️ Website didn't save this — please add manually.\n"+msg)); wa.target='_blank'; wa.rel='noopener noreferrer';
+          wa.href="https://wa.me/"+SAM_WA+"?text="+encodeURIComponent(ok?msg:("⚠️ Website didn't save this — please add manually.\n"+msg)); wa.target='_blank'; wa.rel='noopener noreferrer';
           var warn=document.getElementById('mm3-savewarn');
           if(!ok){
             if(!warn){warn=document.createElement('p');warn.id='mm3-savewarn';warn.className='form-error';warn.setAttribute('role','alert');pay.insertBefore(warn,pay.children[1]||null);}
-            warn.textContent="We couldn't save your sign-up automatically. Please tap the WhatsApp button below so Taniya gets your details. Your seat isn't held until she has them.";
+            warn.textContent="We couldn't save your sign-up automatically. Please tap the WhatsApp button below so Sam gets your details. Your seat isn't held until he has them.";
             warn.hidden=false;
           } else if(warn){warn.hidden=true;}
           form.hidden=true; pay.hidden=false;
