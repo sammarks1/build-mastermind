@@ -155,6 +155,11 @@
           <input id="r-socials" name="socials" type="text" placeholder="instagram.com/you, linkedin.com/in/you, @yourhandle">
         </div>
         <div class="field">
+          <label for="r-photo">A photo of you (optional)</label>
+          <input id="r-photo" name="photo" type="file" accept="image/*">
+          <p class="mm3-code" style="margin:6px 0 0;opacity:.7">A clear headshot works best. It's used on your attendee profile.</p>
+        </div>
+        <div class="field">
           <label for="r-goal">What are you hoping to get out of Mastermind 3?</label>
           <textarea id="r-goal" name="goal" rows="3"></textarea>
         </div>
@@ -220,13 +225,31 @@
         function attempt(){
           var ctl=('AbortController' in window)?new AbortController():null;
           var t=ctl?setTimeout(function(){ctl.abort();},12000):null;
-          return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(data),keepalive:true,signal:ctl?ctl.signal:undefined})
+          var body=JSON.stringify(data); return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:body,keepalive:body.length<60000,signal:ctl?ctl.signal:undefined})
             .then(function(r){return r.json();})
             .then(function(j){if(t)clearTimeout(t);return !!(j&&j.ok);})
             .catch(function(){if(t)clearTimeout(t);return false;});
         }
         return attempt().then(function(ok){
           return ok?true:new Promise(function(res){setTimeout(res,1500);}).then(attempt);
+        });
+      }
+      // Shrinks a chosen photo to max 640px JPEG so it uploads quickly. Resolves '' if none or unreadable.
+      function readPhoto(){
+        var inp=document.getElementById('r-photo'); var f=inp&&inp.files&&inp.files[0];
+        if(!f||!/^image\//.test(f.type)) return Promise.resolve('');
+        return new Promise(function(resolve){
+          var url=URL.createObjectURL(f), img=new Image();
+          img.onload=function(){
+            try{
+              var max=640, w=img.naturalWidth, h=img.naturalHeight, sc=Math.min(1,max/Math.max(w,h));
+              var c=document.createElement('canvas'); c.width=Math.round(w*sc); c.height=Math.round(h*sc);
+              c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+              resolve(c.toDataURL('image/jpeg',0.85));
+            }catch(e){resolve('');} finally{URL.revokeObjectURL(url);}
+          };
+          img.onerror=function(){URL.revokeObjectURL(url);resolve('');};
+          img.src=url;
         });
       }
       var busy=false;
@@ -254,7 +277,7 @@
           +"Hoping to get: "+(v.goal||'—')+"\n"
           +"Sat dinner: "+v.dinner+"\n"
           +"(payment slip attached)";
-        save({name:v.name,email:v.email,phone:v.phone,work:v.work,goal:v.goal,dinner:v.dinner,site:v.site,socials:v.socials,type:TYPE,amount:String(AMT),page:location.href,hp:(document.getElementById('r-hp')||{}).value||''})
+        readPhoto().then(function(photo){ return save({photo:photo,name:v.name,email:v.email,phone:v.phone,work:v.work,goal:v.goal,dinner:v.dinner,site:v.site,socials:v.socials,type:TYPE,amount:String(AMT),page:location.href,hp:(document.getElementById('r-hp')||{}).value||''}); })
         .then(function(ok){
           busy=false; if(btn){btn.textContent=label;}
           document.getElementById('mm3-payname').textContent=(v.name.split(' ')[0]||'friend');
