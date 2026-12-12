@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Who's coming — Build Mastermind №3</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <style>
+    .who{max-width:760px;margin:0 auto;padding:8px 0 32px}
+    .who h1{font-family:Fraunces,serif;font-weight:500;font-size:clamp(1.8rem,4vw,2.4rem);line-height:1.1;margin:14px 0 8px}
+    .who-sub{color:var(--muted);margin:0 0 24px;line-height:1.6}
+    .who-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+    .card{border:1px solid var(--rule);border-radius:14px;padding:18px;background:#fff}
+    .card-top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+    .av{width:52px;height:52px;border-radius:50%;flex:none;object-fit:cover;background:#e9efe9;color:var(--forest);display:flex;align-items:center;justify-content:center;font-family:Inter,sans-serif;font-weight:500;font-size:1.05rem}
+    .nm{font-family:Fraunces,serif;font-size:1.2rem;line-height:1.2;margin:0}
+    .tag{display:inline-block;font-family:Inter,sans-serif;font-size:.72rem;letter-spacing:.04em;color:var(--forest);background:#eaf2ec;border-radius:999px;padding:2px 9px;margin-top:4px}
+    .sum{margin:0 0 10px;line-height:1.6}
+    .lbl{font-family:Inter,sans-serif;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:10px 0 2px}
+    .val{margin:0;line-height:1.5;font-size:.95rem}
+    .links{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+    .links a{font-family:Inter,sans-serif;font-size:.82rem;border:1px solid var(--rule);border-radius:999px;padding:3px 10px;color:var(--ink);text-decoration:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .links a:hover{border-color:var(--forest);color:var(--forest)}
+    .who-msg{color:var(--muted);padding:24px 0}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="https://sammarks.co/">Sam Marks</a>
+      <button class="nav-toggle" aria-label="Menu" aria-controls="nav-links" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="https://sammarks.co/">Home</a></li>
+        <li><a href="https://sammarks.co/podcast">Podcast</a></li>
+        <li><a href="/" class="active">Mastermind</a></li>
+        <li><a href="https://sammarks.co/foundation">Foundation</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="wrap">
+
+  <main>
+    <section class="who">
+      <h1>Who's coming</h1>
+      <p class="who-sub" id="who-sub">The people joining Build Mastermind №3 in Bangkok, January 23–24, 2027.</p>
+      <div class="who-grid" id="who-grid"></div>
+      <p class="who-msg" id="who-msg">Loading…</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© 2026 Sam Marks</span>
+      <span class="footer-links">
+        <a href="https://www.linkedin.com/in/sammarks1" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.instagram.com/sammarks12/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://investlikeaboss.com" target="_blank" rel="noopener">Podcast</a>
+        <a href="https://sammarks.co/mbrc">MBRC</a>
+      </span>
+    </div>
+  </footer>
+
+  <script>
+  (function(){
+    var API = "https://mastermind-signups.vercel.app/api/attendees";
+    var key = new URLSearchParams(location.search).get('key');
+    var grid = document.getElementById('who-grid'), msg = document.getElementById('who-msg');
+    function el(tag, cls, text){ var e=document.createElement(tag); if(cls)e.className=cls; if(text!=null)e.textContent=text; return e; }
+    function initials(n){ return String(n||'?').trim().split(/\s+/).slice(0,2).map(function(w){return w[0]||'';}).join('').toUpperCase(); }
+    function linkInfo(l){
+      if(l.charAt(0)==='@') return {href:'https://instagram.com/'+l.slice(1), label:l, avatar:'https://unavatar.io/instagram/'+l.slice(1)+'?fallback=false'};
+      var u; try{u=new URL(l);}catch(e){return null;}
+      var host=u.hostname.replace(/^www\./,''), path=u.pathname.replace(/\/+$/,'');
+      var seg=path.split('/').filter(Boolean), label=host+(path&&path!=='/'?path:''), avatar='';
+      if(/instagram\.com$/.test(host)&&seg[0]){label='Instagram · @'+seg[0];avatar='https://unavatar.io/instagram/'+seg[0]+'?fallback=false';}
+      else if(/(^|\.)(x|twitter)\.com$/.test(host)&&seg[0]){label='X · @'+seg[0];avatar='https://unavatar.io/x/'+seg[0]+'?fallback=false';}
+      else if(/linkedin\.com$/.test(host)){label='LinkedIn';}
+      else if(/youtube\.com$/.test(host)){label='YouTube'+(seg[0]?' · '+seg[0]:'');avatar=seg[0]&&seg[0][0]==='@'?'https://unavatar.io/youtube/'+seg[0].slice(1)+'?fallback=false':'';}
+      else if(/tiktok\.com$/.test(host)&&seg[0]){label='TikTok · '+seg[0];}
+      return {href:u.href, label:label.length>40?label.slice(0,38)+'…':label, avatar:avatar};
+    }
+    function card(p){
+      var c=el('article','card'), top=el('div','card-top');
+      var infos=(p.links||[]).map(linkInfo).filter(Boolean);
+      var photo=p.photo||((infos.filter(function(i){return i.avatar;})[0]||{}).avatar)||'';
+      var fallback=el('div','av',initials(p.name));
+      if(photo){ var img=el('img','av'); img.alt=''; img.loading='lazy'; img.referrerPolicy='no-referrer'; img.src=photo; img.onerror=function(){img.replaceWith(fallback);}; top.appendChild(img); } else top.appendChild(fallback);
+      var nb=el('div'); nb.appendChild(el('h2','nm',p.name)); if(p.returning) nb.appendChild(el('span','tag','Returning member')); top.appendChild(nb); c.appendChild(top);
+      if(p.summary) c.appendChild(el('p','sum',p.summary));
+      if(p.focus){ c.appendChild(el('p','lbl','Focus right now')); c.appendChild(el('p','val',p.focus)); }
+      if(p.hoping){ c.appendChild(el('p','lbl','Hoping to get')); c.appendChild(el('p','val',p.hoping)); }
+      if(infos.length){ var lk=el('div','links'); infos.forEach(function(i){ var a=el('a',null,i.label); a.href=i.href; a.target='_blank'; a.rel='noopener noreferrer nofollow'; lk.appendChild(a); }); c.appendChild(lk); }
+      return c;
+    }
+    fetch(API+(key?'?key='+encodeURIComponent(key):''),{cache:'no-store'})
+      .then(function(r){ return r.json().then(function(j){ return {ok:r.ok,j:j}; }); })
+      .then(function(x){
+        if(!x.ok){ msg.textContent='The attendee list isn\'t open yet — check back closer to the weekend.'; return; }
+        var ppl=(x.j.people||[]).slice().sort(function(a,b){return String(a.joined).localeCompare(String(b.joined));});
+        if(!ppl.length){ msg.textContent='No one is listed yet.'; return; }
+        msg.hidden=true; document.getElementById('who-sub').textContent=ppl.length+' people joining Build Mastermind №3 in Bangkok, January 23–24, 2027.';
+        ppl.forEach(function(p){ grid.appendChild(card(p)); });
+      })
+      .catch(function(){ msg.textContent='Couldn\'t load the attendee list. Please try again in a moment.'; });
+  })();
+  </script>
+</body>
+</html>
